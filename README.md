@@ -7,12 +7,21 @@ Coleção de plugins nativos em Node.js (WebSocket) para o **Ulanzi Creative Dec
 ## Plugins Disponíveis
 
 ### 1. D200X Screen Brightness (`plugins/com.d200x.brightness.ulanziPlugin`)
-Controlador nativo de luminosidade da tela principal do notebook via Backlight WMI (`root/wmi`).
+Controlador nativo de luminosidade da tela interna do notebook no Windows 11 via WMI (`root/wmi`), projetado para os dials rotativos (**Botão giratório**) do D200X.
 
-- **Brilho da Tela (Dial)** (`com.d200x.brightness.dial`):
-  - **Giro do dial:** aumenta ou reduz o brilho conforme o passo configurado (`1%`, `2%`, `5%`, `10%`, `15%`).
-  - **Clique no dial:** alterna para o nível de **Modo Noturno** configurado (`0%` a `30%`) e restaura ao clicar novamente.
-  - **Visor:** exibe o percentual atual e alterna ícone entre brilho normal e reduzido.
+- **Ação:** **Brilho da Tela (Dial)** (`com.d200x.brightness.dial` — `Controllers: ["Encoder"]`, layout `$UA1`)
+- **Como funciona por baixo dos panos ([brightnessController.js](plugins/com.d200x.brightness.ulanziPlugin/brightnessController.js)):**
+  - Mantém um processo filho persistente `powershell.exe` comunicado via `stdin`/`stdout` pipes, evitando a latência de abrir um novo processo a cada giro do dial.
+  - Lê o brilho inicial via `WmiMonitorBrightness` (com fallback para `50%` caso não disponível) e aplica alterações via `WmiMonitorBrightnessMethods` (`WmiSetBrightness`).
+  - Atualiza o visor do D200X imediatamente e aplica *throttle* de `40ms` no envio do comando ao sistema para lidar com giros rápidos.
+- **Controles e Feedback Visual ([plugin.js](plugins/com.d200x.brightness.ulanziPlugin/plugin.js)):**
+  - **Giro do dial (`dialrotate`):** ajusta o brilho (`0%` a `100%`) usando o passo configurado (padrão `5%`).
+  - **Clique no dial (`dialdown`):** alterna o **Modo Noturno** — salva o brilho atual e reduz para o nível configurado (padrão `15%`); ao clicar novamente enquanto estiver no nível noturno, restaura o brilho anterior.
+  - **Visor:** exibe o percentual (`XX%`) e alterna automaticamente o ícone entre `icon-dial-sun.png` (`> 20%`) e `icon-dial-muted.png` (`<= 20%`).
+- **Configurações no Property Inspector ([property_inspector.html](plugins/com.d200x.brightness.ulanziPlugin/property_inspector.html)):**
+  - **Passo por Clique do Dial:** `1%`, `2%`, `5%`, `10%` ou `15%`.
+  - **Brilho Modo Noturno (Clique):** `0% (Mínimo)`, `5%`, `10%`, `15%`, `20%` ou `30%`.
+- **Observação:** como utiliza WMI (`root/wmi`), controla a tela nativa integrada de notebooks Windows; monitores externos sem DDC/CI não respondem a esse namespace.
 
 ---
 
