@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurações — D200X Spotify</title>
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --surface: #2a2a2a;
+      --border: #3a3a3a;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #1db954;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
+    body {
+      margin: 0;
+      padding: 12px 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .label-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .label-desc {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    select, input[type="text"], input[type="password"] {
+      background: #141414;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    select { width: 150px; }
+    input[type="text"], input[type="password"] { width: 100%; }
+    select:focus, input:focus {
+      border-color: var(--accent);
+    }
+    button {
+      background: var(--accent);
+      color: #0b0b0b;
+      border: none;
+      border-radius: 4px;
+      padding: 7px 12px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+    button:hover { filter: brightness(1.08); }
+    .status-bar {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+      height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Configurações do Dial de Volume -->
+    <div class="row hidden" data-actions="com.d200x.spotify-cover.volume">
+      <div class="label-group">
+        <span class="label-title">Passo de Volume (Giro)</span>
+        <span class="label-desc">Percentual alterado a cada clique do dial</span>
+      </div>
+      <select id="volumeStepSelect">
+        <option value="1">1%</option>
+        <option value="2">2%</option>
+        <option value="5" selected>5%</option>
+        <option value="10">10%</option>
+        <option value="15">15%</option>
+      </select>
+    </div>
+
+    <div class="row hidden" data-actions="com.d200x.spotify-cover.volume">
+      <div class="label-group">
+        <span class="label-title">Passo Rápido (Giro Contínuo)</span>
+        <span class="label-desc">Percentual ao girar continuamente</span>
+      </div>
+      <select id="volumeHoldStepSelect">
+        <option value="5">5%</option>
+        <option value="10" selected>10%</option>
+        <option value="15">15%</option>
+        <option value="20">20%</option>
+      </select>
+    </div>
+
+    <div class="row hidden" data-actions="com.d200x.spotify-cover.volume">
+      <div class="label-group">
+        <span class="label-title">Ação ao Clicar no Dial</span>
+        <span class="label-desc">Comportamento ao pressionar o botão</span>
+      </div>
+      <select id="volumeClickSelect">
+        <option value="mute" selected>Alternar Mudo</option>
+        <option value="playpause">Play / Pause</option>
+        <option value="none">Nenhuma</option>
+      </select>
+    </div>
+
+    <!-- Configurações do Dial de Seek -->
+    <div class="row hidden" data-actions="com.d200x.spotify-cover.seek">
+      <div class="label-group">
+        <span class="label-title">Passo de Avanço/Retrocesso</span>
+        <span class="label-desc">Segundos alterados por clique do dial</span>
+      </div>
+      <select id="seekStepSelect">
+        <option value="2">2 segundos</option>
+        <option value="5" selected>5 segundos</option>
+        <option value="10">10 segundos</option>
+        <option value="15">15 segundos</option>
+        <option value="30">30 segundos</option>
+      </select>
+    </div>
+
+    <div class="row hidden" data-actions="com.d200x.spotify-cover.seek">
+      <div class="label-group">
+        <span class="label-title">Passo Rápido (Giro Contínuo)</span>
+        <span class="label-desc">Segundos ao girar continuamente</span>
+      </div>
+      <select id="seekHoldStepSelect">
+        <option value="5">5 segundos</option>
+        <option value="10" selected>10 segundos</option>
+        <option value="20">20 segundos</option>
+        <option value="30">30 segundos</option>
+        <option value="60">60 segundos</option>
+      </select>
+    </div>
+
+    <div class="row hidden" data-actions="com.d200x.spotify-cover.seek">
+      <div class="label-group">
+        <span class="label-title">Ação ao Clicar no Dial</span>
+        <span class="label-desc">Comportamento ao pressionar o botão</span>
+      </div>
+      <select id="seekClickSelect">
+        <option value="playpause" selected>Play / Pause</option>
+        <option value="refresh">Sincronizar</option>
+        <option value="none">Nenhuma</option>
+      </select>
+    </div>
+
+    <!-- Configurações do Atalho de Playlist -->
+    <div class="row hidden" data-actions="com.d200x.spotify-cover.shortcut">
+      <div class="label-group">
+        <span class="label-title">Tipo de Atalho</span>
+        <span class="label-desc">Escolha Músicas Curtidas ou uma Playlist</span>
+      </div>
+      <select id="shortcutTypeSelect">
+        <option value="liked" selected>Músicas Curtidas</option>
+        <option value="playlist">Playlist / Álbum</option>
+      </select>
+    </div>
+
+    <div class="col hidden" data-actions="com.d200x.spotify-cover.shortcut" id="shortcutUriRow">
+      <div class="label-group">
+        <span class="label-title">Link ou URI do Spotify</span>
+        <span class="label-desc">Cole o link da playlist (ex.: https://open.spotify.com/playlist/...)</span>
+      </div>
+      <input type="text" id="shortcutUriInput" placeholder="https://open.spotify.com/playlist/..." />
+    </div>
+
+    <!-- Configurações da Capa do Álbum / Playlist / A Seguir / Atalho -->
+    <div class="row hidden" data-actions="com.d200x.spotify-cover.key,com.d200x.spotify-cover.playlist,com.d200x.spotify-cover.nextup,com.d200x.spotify-cover.shortcut">
+      <div class="label-group">
+        <span class="label-title">Exibir Nome</span>
+        <span class="label-desc">Mostra o título sobre a capa</span>
+      </div>
+      <select id="showTitleSelect">
+        <option value="false" selected>Não</option>
+        <option value="true">Sim</option>
+      </select>
+    </div>
+
+    <!-- Configuração comum a todas as ações -->
+    <div class="row">
+      <div class="label-group">
+        <span class="label-title">Intervalo de Atualização</span>
+        <span class="label-desc">Frequência de consulta à API do Spotify</span>
+      </div>
+      <select id="pollSelect">
+        <option value="2000">2 segundos</option>
+        <option value="3000" selected>3 segundos</option>
+        <option value="5000">5 segundos</option>
+        <option value="10000">10 segundos</option>
+      </select>
+    </div>
+
+    <!-- Autenticação Global (apenas nos botões principais) -->
+    <div class="col hidden" data-actions="com.d200x.spotify-cover.key,com.d200x.spotify-cover.playlist,com.d200x.spotify-cover.like,com.d200x.spotify-cover.timer,com.d200x.spotify-cover.device,com.d200x.spotify-cover.nextup,com.d200x.spotify-cover.shortcut">
+      <div class="label-group">
+        <span class="label-title">Autenticação Global do Plugin</span>
+        <span class="label-desc">
+          Compartilhada entre todos os botões e dials. Deixe os campos em branco para usar as credenciais já salvas em <code>spotify-config.json</code>.
+        </span>
+      </div>
+      <input type="text" id="clientIdInput" placeholder="Spotify Client ID (opcional se já salvo)" />
+      <input type="password" id="clientSecretInput" placeholder="Spotify Client Secret (opcional se já salvo)" />
+      <button type="button" id="authBtn">Conectar / Reautorizar Spotify</button>
+    </div>
+
+    <div class="status-bar" id="statusBar">Pronto</div>
+  </div>
+
+  <script src="property_inspector.js"></script>
+</body>
+</html>

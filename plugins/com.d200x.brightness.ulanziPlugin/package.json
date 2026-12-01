@@ -1,0 +1,15 @@
+﻿{
+  "name": "com.d200x.brightness",
+  "version": "1.0.0",
+  "description": "Controlador de luminosidade de monitores (DDC/CI e WMI) para dial rotativo Ulanzi D200X",
+  "main": "plugin.js",
+  "scripts": {
+    "test:hardware": "node brightnessController.js --test"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

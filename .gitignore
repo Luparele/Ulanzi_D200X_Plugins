@@ -1,0 +1,18 @@
+# Dependencies
+**/node_modules/
+
+# Logs
+*.log
+
+# Runtime cache & generated images
+**/cache/
+
+# Sensitive credentials & tokens
+**/spotify-auth.json
+**/spotify-config.json
+.env
+.env.*
+
+# OS / IDE
+.DS_Store
+Thumbs.db

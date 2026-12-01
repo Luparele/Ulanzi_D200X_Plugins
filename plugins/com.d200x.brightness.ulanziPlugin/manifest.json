@@ -1,0 +1,40 @@
+﻿{
+  "Author": "Eduardo Luparele",
+  "Name": "D200X Screen Brightness",
+  "Description": "Controlador nativo de luminosidade da tela do notebook via dial rotativo.",
+  "Category": "D200X Tools",
+  "CategoryIcon": "assets/icon-plugin.png",
+  "Version": "1.0.0",
+  "UUID": "com.d200x.brightness",
+  "CodePath": "plugin.js",
+  "Icon": "assets/icon-plugin.png",
+  "Type": "JavaScript",
+  "OS": [
+    {
+      "MinimumVersion": "10",
+      "Platform": "windows"
+    }
+  ],
+  "Software": {
+    "MinVersion": "2.1.0"
+  },
+  "Actions": [
+    {
+      "Icon": "assets/icon-dial-sun.png",
+      "Name": "Brilho da Tela (Dial)",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-dial-sun.png",
+          "Name": "Brilho"
+        }
+      ],
+      "Tooltip": "Gire o dial para ajustar o brilho da tela ou clique para alternar modo noturno.",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "$UA1"
+      },
+      "UUID": "com.d200x.brightness.dial"
+    }
+  ]
+}

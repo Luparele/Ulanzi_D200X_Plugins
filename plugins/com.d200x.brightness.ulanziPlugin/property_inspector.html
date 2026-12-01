@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurações — Brilho da Tela</title>
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --surface: #2a2a2a;
+      --border: #3a3a3a;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #facc15;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
+    body {
+      margin: 0;
+      padding: 12px 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .container {
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .label-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .label-desc {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    select, input[type="number"] {
+      background: #141414;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 13px;
+      width: 110px;
+      outline: none;
+    }
+    select:focus, input[type="number"]:focus {
+      border-color: var(--accent);
+    }
+    .status-bar {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+      height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row">
+      <div class="label-group">
+        <span class="label-title">Passo por Clique do Dial</span>
+        <span class="label-desc">Percentual alterado a cada giro</span>
+      </div>
+      <select id="stepSelect">
+        <option value="1">1%</option>
+        <option value="2">2%</option>
+        <option value="5" selected>5%</option>
+        <option value="10">10%</option>
+        <option value="15">15%</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <div class="label-group">
+        <span class="label-title">Brilho Modo Noturno (Clique)</span>
+        <span class="label-desc">Nível aplicado ao pressionar o dial</span>
+      </div>
+      <select id="dimSelect">
+        <option value="0">0% (Mínimo)</option>
+        <option value="5">5%</option>
+        <option value="10">10%</option>
+        <option value="15" selected>15%</option>
+        <option value="20">20%</option>
+        <option value="30">30%</option>
+      </select>
+    </div>
+
+    <div class="status-bar" id="statusBar">Pronto</div>
+  </div>
+
+  <script src="property_inspector.js"></script>
+</body>
+</html>

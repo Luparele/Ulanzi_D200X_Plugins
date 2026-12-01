@@ -1,0 +1,16 @@
+{
+  "name": "com.d200x.spotify-cover",
+  "version": "1.0.0",
+  "description": "Exibe a capa do álbum em reprodução no Spotify nas teclas LCD do Ulanzi D200X",
+  "main": "plugin.js",
+  "scripts": {
+    "test:spotify": "node spotifyClient.js --test",
+    "auth:spotify": "node spotifyClient.js --auth"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

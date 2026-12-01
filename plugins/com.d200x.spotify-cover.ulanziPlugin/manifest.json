@@ -1,0 +1,220 @@
+{
+  "Author": "Eduardo Luparele",
+  "Name": "Spotify - D200X - by Luparele",
+  "Description": "Suite completa Spotify para D200X: capa do álbum, capa da playlist, curtir, contador dinâmico, dials de seek/volume e controles globais.",
+  "Category": "D200X Tools",
+  "CategoryIcon": "assets/icon-plugin.png",
+  "Version": "1.3.0",
+  "UUID": "com.d200x.spotify-cover",
+  "CodePath": "plugin.js",
+  "Icon": "assets/icon-plugin.png",
+  "Type": "JavaScript",
+  "OS": [
+    {
+      "MinimumVersion": "10",
+      "Platform": "windows"
+    }
+  ],
+  "Software": {
+    "MinVersion": "2.1.0"
+  },
+  "Actions": [
+    {
+      "Icon": "assets/icon-action.png",
+      "Name": "Spotify Album Cover",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-action.png",
+          "Name": "Album Cover"
+        }
+      ],
+      "Tooltip": "Exibe a capa do álbum com indicador de pausa. Clique para Play/Pause.",
+      "UUID": "com.d200x.spotify-cover.key"
+    },
+    {
+      "Icon": "assets/icon-playlist.png",
+      "Name": "Spotify Capa da Playlist",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-playlist.png",
+          "Name": "Playlist Cover"
+        }
+      ],
+      "Tooltip": "Exibe a capa da playlist atual (quando aplicável). Clique para Play/Pause.",
+      "UUID": "com.d200x.spotify-cover.playlist"
+    },
+    {
+      "Icon": "assets/icon-like-on.png",
+      "Name": "Spotify Curtir Música",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-like-off.png",
+          "Name": "Não Curtida"
+        },
+        {
+          "Image": "assets/icon-like-on.png",
+          "Name": "Curtida"
+        }
+      ],
+      "Tooltip": "Mostra se a música atual está curtida e alterna ao clicar.",
+      "UUID": "com.d200x.spotify-cover.like"
+    },
+    {
+      "Icon": "assets/icon-timer.png",
+      "Name": "Spotify Tempo / Contador",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-timer.png",
+          "Name": "Contador"
+        }
+      ],
+      "Tooltip": "Exibe nome da música rolante, tempo decorrido e duração total.",
+      "UUID": "com.d200x.spotify-cover.timer"
+    },
+    {
+      "Icon": "assets/icon-prev.png",
+      "Name": "Spotify Faixa Anterior",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-prev.png",
+          "Name": "Anterior"
+        }
+      ],
+      "Tooltip": "Volta para a faixa anterior no Spotify.",
+      "UUID": "com.d200x.spotify-cover.previous"
+    },
+    {
+      "Icon": "assets/icon-next.png",
+      "Name": "Spotify Próxima Faixa",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-next.png",
+          "Name": "Próxima"
+        }
+      ],
+      "Tooltip": "Avança para a próxima faixa no Spotify.",
+      "UUID": "com.d200x.spotify-cover.next"
+    },
+    {
+      "Icon": "assets/icon-shuffle-on.png",
+      "Name": "Spotify Aleatório (Shuffle)",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-shuffle-off.png",
+          "Name": "Desligado"
+        },
+        {
+          "Image": "assets/icon-shuffle-on.png",
+          "Name": "Ligado"
+        }
+      ],
+      "Tooltip": "Alterna o modo aleatório no Spotify.",
+      "UUID": "com.d200x.spotify-cover.shuffle"
+    },
+    {
+      "Icon": "assets/icon-repeat-context.png",
+      "Name": "Spotify Repetir",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-repeat-off.png",
+          "Name": "Desligado"
+        },
+        {
+          "Image": "assets/icon-repeat-context.png",
+          "Name": "Repetir Tudo"
+        },
+        {
+          "Image": "assets/icon-repeat-track.png",
+          "Name": "Repetir 1"
+        }
+      ],
+      "Tooltip": "Alterna entre Desligado, Repetir Tudo e Repetir 1 faixa.",
+      "UUID": "com.d200x.spotify-cover.repeat"
+    },
+    {
+      "Icon": "assets/icon-device.png",
+      "Name": "Spotify Dispositivo",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-device.png",
+          "Name": "Dispositivo"
+        }
+      ],
+      "Tooltip": "Mostra o aparelho ativo do Spotify e alterna entre os dispositivos disponíveis com 1 toque.",
+      "UUID": "com.d200x.spotify-cover.device"
+    },
+    {
+      "Icon": "assets/icon-nextup.png",
+      "Name": "Spotify A Seguir (Fila)",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-nextup.png",
+          "Name": "A Seguir"
+        }
+      ],
+      "Tooltip": "Exibe a capa da próxima música da fila com selo NEXT. Clique para pular para ela.",
+      "UUID": "com.d200x.spotify-cover.nextup"
+    },
+    {
+      "Icon": "assets/icon-liked-playlist.png",
+      "Name": "Spotify Atalho Playlist",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-liked-playlist.png",
+          "Name": "Atalho"
+        }
+      ],
+      "Tooltip": "Atalho fixo para tocar suas Músicas Curtidas ou qualquer Playlist com a capa real.",
+      "UUID": "com.d200x.spotify-cover.shortcut"
+    },
+    {
+      "Icon": "assets/icon-dial-seek.png",
+      "Name": "Spotify Seek / Tempo (Dial)",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-dial-seek.png",
+          "Name": "Seek"
+        }
+      ],
+      "Tooltip": "Gire para avançar/retroceder na música. Clique para Play/Pause.",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "$UA1"
+      },
+      "UUID": "com.d200x.spotify-cover.seek"
+    },
+    {
+      "Icon": "assets/icon-dial-volume.png",
+      "Name": "Spotify Volume (Dial)",
+      "PropertyInspectorPath": "property_inspector.html",
+      "States": [
+        {
+          "Image": "assets/icon-dial-volume.png",
+          "Name": "Volume"
+        },
+        {
+          "Image": "assets/icon-dial-muted.png",
+          "Name": "Mudo"
+        }
+      ],
+      "Tooltip": "Gire para ajustar o volume do Spotify. Clique para alternar Mudo.",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "$UA1"
+      },
+      "UUID": "com.d200x.spotify-cover.volume"
+    }
+  ]
+}
