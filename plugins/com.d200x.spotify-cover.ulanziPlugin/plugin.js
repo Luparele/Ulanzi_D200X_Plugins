@@ -483,7 +483,7 @@ async function renderDeviceFromList(devices, activeDeviceId = null) {
 async function resolveDeviceAsset(playback, force = false) {
   if (!hasActiveAction(ACTION_DEVICE_UUID)) return;
   const now = Date.now();
-  if (!force && now - lastDevicesCheckAt < 30_000 && latestDevices.length > 0) {
+  if (!force && now - lastDevicesCheckAt < 120_000 && latestDevices.length > 0) {
     await renderDeviceFromList(latestDevices, playback?.deviceId || null);
     return;
   }
@@ -500,7 +500,7 @@ async function resolveNextUpAsset(playback, force = false) {
   if (!hasActiveAction(ACTION_NEXTUP_UUID)) return;
   const now = Date.now();
   const trackChanged = (playback?.trackId || null) !== lastQueueTrackId;
-  if (!force && !trackChanged && now - lastQueueCheckAt < 30_000) {
+  if (!force && !trackChanged && now - lastQueueCheckAt < 120_000) {
     return;
   }
 
